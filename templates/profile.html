@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Profile - ResQAI{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:600px;">
+  <div class="glass-card p-4 text-center">
+    <i class="fa-solid fa-circle-user fa-5x text-danger mb-3"></i>
+    <h4 class="fw-bold">{{ current_user.name }}</h4>
+    <p class="text-muted">{{ current_user.email }}</p>
+    <span class="badge bg-secondary">{{ current_user.role|capitalize }}</span>
+    <hr>
+    <p><i class="fa-solid fa-phone"></i> {{ current_user.phone or 'Not provided' }}</p>
+  </div>
+</div>
+{% endblock %}

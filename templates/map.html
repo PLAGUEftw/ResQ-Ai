@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Disaster Map - ResQAI{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>#map { height: 75vh; width: 100%; border-radius: 16px; }</style>
+{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="fw-bold mb-3"><i class="fa-solid fa-map-location-dot text-danger"></i> Live Interactive Disaster Map</h3>
+  <div class="glass-card p-3">
+    <div id="map"></div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Manage Users - ResQAI{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="fw-bold mb-4"><i class="fa-solid fa-users text-danger"></i> Manage Users</h3>
+  <div class="glass-card p-3">
+  <div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th></tr></thead>
+    <tbody>
+    {% for u in users %}
+    <tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.phone }}</td>
+        <td><span class="badge bg-{{ 'danger' if u.role=='admin' else 'secondary' }}">{{ u.role }}</span></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  </div>
+</div>
+{% endblock %}

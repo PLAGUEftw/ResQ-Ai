@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Weather - ResQAI{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="fw-bold mb-4"><i class="fa-solid fa-cloud-bolt text-danger"></i> Live Weather Monitoring</h3>
+  <form class="row g-2 mb-4" method="GET">
+    <div class="col-md-4">
+      <input type="text" name="city" class="form-control" placeholder="Enter city" value="{{ city }}">
+    </div>
+    <div class="col-md-2"><button class="btn btn-danger w-100">Search</button></div>
+  </form>
+  <div class="row g-4">
+    <div class="col-md-3"><div class="stat-card p-4 text-center"><i class="fa-solid fa-temperature-half fa-2x text-danger mb-2"></i><h6>Temperature</h6><h3 class="fw-bold">{{ weather.temperature }}°C</h3></div></div>
+    <div class="col-md-3"><div class="stat-card p-4 text-center"><i class="fa-solid fa-droplet fa-2x text-info mb-2"></i><h6>Humidity</h6><h3 class="fw-bold">{{ weather.humidity }}%</h3></div></div>
+    <div class="col-md-3"><div class="stat-card p-4 text-center"><i class="fa-solid fa-cloud-rain fa-2x text-primary mb-2"></i><h6>Rainfall</h6><h3 class="fw-bold">{{ weather.rainfall }} mm</h3></div></div>
+    <div class="col-md-3"><div class="stat-card p-4 text-center"><i class="fa-solid fa-wind fa-2x text-secondary mb-2"></i><h6>Wind Speed</h6><h3 class="fw-bold">{{ weather.wind_speed }} km/h</h3></div></div>
+  </div>
+  <div class="glass-card p-4 mt-4 text-center">
+    <h5>{{ weather.city }} — {{ weather.condition }}</h5>
+    <span class="badge bg-{{ 'danger' if weather.alert_level=='Severe' else 'warning' if weather.alert_level=='Moderate' else 'success' }} fs-6 mt-2">
+      Alert Level: {{ weather.alert_level }}
+    </span>
+  </div>
+</div>
+{% endblock %}

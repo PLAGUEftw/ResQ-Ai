@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Report Disaster - ResQAI{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:700px;">
+  <div class="glass-card p-4 p-md-5">
+    <h3 class="fw-bold mb-3"><i class="fa-solid fa-triangle-exclamation text-danger"></i> Report a Disaster</h3>
+    <p class="text-muted mb-4">AI will instantly analyze severity and provide safety guidance.</p>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label class="form-label">Disaster Type</label>
+        <select name="disaster_type" class="form-select" required>
+          <option value="Flood">Flood</option>
+          <option value="Fire">Fire</option>
+          <option value="Earthquake">Earthquake</option>
+          <option value="Cyclone">Cyclone</option>
+          <option value="Landslide">Landslide</option>
+          <option value="Tsunami">Tsunami</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" rows="3" class="form-control" required placeholder="Describe what you see..."></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Upload Photo</label>
+        <input type="file" name="image" accept="image/*" class="form-control">
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <label class="form-label">Latitude</label>
+          <input type="text" name="lat" id="lat" class="form-control" value="19.0760">
+        </div>
+        <div class="col-6">
+          <label class="form-label">Longitude</label>
+          <input type="text" name="lng" id="lng" class="form-control" value="72.8777">
+        </div>
+      </div>
+      <button type="button" onclick="useLocation()" class="btn btn-outline-info w-100 mb-3"><i class="fa-solid fa-location-crosshairs"></i> Use My Current Location</button>
+      <button type="submit" class="btn btn-danger w-100 py-2 fw-bold">Submit Report</button>
+    </form>
+  </div>
+</div>
+<script>
+function useLocation(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      document.getElementById('lat').value = pos.coords.latitude;
+      document.getElementById('lng').value = pos.coords.longitude;
+    });
+  }
+}
+</script>
+{% endblock %}

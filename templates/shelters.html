@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Shelters & Hospitals - ResQAI{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="fw-bold mb-4"><i class="fa-solid fa-house-medical text-danger"></i> Nearby Shelters & Hospitals</h3>
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <h5 class="fw-bold mb-3">Shelters & Stations</h5>
+      {% for s in shelters %}
+      <div class="glass-card p-3 mb-3">
+        <h6 class="fw-bold">{{ s.name }}</h6>
+        <p class="mb-1 text-muted"><i class="fa-solid fa-location-dot"></i> {{ s.address }}</p>
+        <p class="mb-1"><i class="fa-solid fa-phone"></i> {{ s.contact }} {% if s.capacity %} | Capacity: {{ s.capacity }}{% endif %}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="col-lg-6">
+      <h5 class="fw-bold mb-3">Hospitals</h5>
+      {% for h in hospitals %}
+      <div class="glass-card p-3 mb-3">
+        <h6 class="fw-bold">{{ h.name }}</h6>
+        <p class="mb-1 text-muted"><i class="fa-solid fa-location-dot"></i> {{ h.address }}</p>
+        <p class="mb-1"><i class="fa-solid fa-phone"></i> {{ h.contact }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

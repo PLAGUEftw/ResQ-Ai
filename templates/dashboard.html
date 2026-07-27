@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - ResQAI{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="fw-bold mb-4"><i class="fa-solid fa-gauge text-danger"></i> Welcome, {{ current_user.name }}</h2>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card p-4"><h6 class="text-muted">Total Reports</h6><h2 class="fw-bold">{{ total_reports }}</h2></div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card p-4"><h6 class="text-muted">Verified</h6><h2 class="fw-bold text-success">{{ verified }}</h2></div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card p-4"><h6 class="text-muted">Pending</h6><h2 class="fw-bold text-warning">{{ pending }}</h2></div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="glass-card p-4">
+        <h5 class="fw-bold mb-3">Recent Disaster Reports</h5>
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Type</th><th>Description</th><th>Severity</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+          {% for r in recent_reports %}
+          <tr>
+            <td>{{ r.disaster_type }}</td>
+            <td>{{ r.description[:40] }}...</td>
+            <td><span class="badge bg-{{ 'danger' if r.severity in ['High','Critical'] else 'warning' if r.severity=='Medium' else 'success' }}">{{ r.severity }}</span></td>
+            <td><span class="badge bg-{{ 'success' if r.status=='Verified' else 'secondary' }}">{{ r.status }}</span></td>
+            <td>{{ r.date }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-center text-muted">No reports yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="glass-card p-4">
+        <h5 class="fw-bold mb-3"><i class="fa-solid fa-bolt text-danger"></i> Quick Actions</h5>
+        <a href="{{ url_for('disaster.report') }}" class="btn btn-danger w-100 mb-2"><i class="fa-solid fa-triangle-exclamation"></i> Report Disaster</a>
+        <a href="{{ url_for('map.index') }}" class="btn btn-outline-light w-100 mb-2"><i class="fa-solid fa-map"></i> View Map</a>
+        <a href="{{ url_for('chatbot.chatbot') }}" class="btn btn-outline-light w-100 mb-2"><i class="fa-solid fa-robot"></i> Ask AI Assistant</a>
+        <a href="{{ url_for('analytics.index') }}" class="btn btn-outline-light w-100"><i class="fa-solid fa-chart-line"></i> View Analytics</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

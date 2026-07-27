@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}ResQAI - Smart Disaster Control Center{% endblock %}
+{% block content %}
+
+<section class="hero-section d-flex align-items-center position-relative">
+  <div id="particles-js"></div>
+  <div class="container text-center text-white py-5 position-relative" style="z-index:2;">
+    <span class="badge bg-danger mb-3 px-3 py-2 fs-6" data-aos="zoom-in"><i class="fa-solid fa-satellite-dish"></i> AI-Powered Emergency Response</span>
+    <h1 class="display-3 fw-bold mb-3" data-aos="fade-up" data-aos-delay="100">ResQ<span class="text-danger">*</span>Ai</h1>
+    <p class="lead mb-4 col-lg-8 mx-auto" data-aos="fade-up" data-aos-delay="200">
+      A smart disaster control center that helps <b>citizens, rescue teams, and government authorities</b>
+      respond quickly during disasters using Artificial Intelligence, live maps, and real-time information.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="300">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-danger btn-lg px-4 btn-glow"><i class="fa-solid fa-user-plus"></i> Get Started</a>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg px-4"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="text-center fw-bold mb-2" data-aos="fade-up">Simple Project Flow</h2>
+  <p class="text-center text-muted mb-5" data-aos="fade-up">From incident report to rescue coordination — in seconds.</p>
+  <div class="row g-4">
+    {% set flow = [
+      ("fa-user", "1. Report", "A citizen sees a disaster (flood, fire, earthquake, etc.)"),
+      ("fa-camera", "2. Upload", "They report it with a photo, location, and description."),
+      ("fa-brain", "3. AI Analyzes", "AI identifies disaster type, estimates severity, gives safety instructions."),
+      ("fa-cloud-bolt", "4. Weather Check", "System checks live weather and predicts if it may worsen."),
+      ("fa-map-location-dot", "5. Live Map", "Map shows disaster location plus nearby hospitals & shelters."),
+      ("fa-user-shield", "6. Admin Verifies", "Admin verifies the report and coordinates emergency response."),
+      ("fa-chart-line", "7. Dashboards", "Live statistics and trends support better decision-making.")
+    ] %}
+    {% for icon, title, desc in flow %}
+    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 80 }}">
+      <div class="flow-card h-100 p-4">
+        <i class="fa-solid {{ icon }} fa-2x text-danger mb-3"></i>
+        <h5 class="fw-bold">{{ title }}</h5>
+        <p class="text-muted mb-0">{{ desc }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container py-5">
+  <h2 class="text-center fw-bold mb-5" data-aos="fade-up">Core Features</h2>
+  <div class="row g-4">
+    {% set features = [
+      ("fa-robot", "AI Emergency Assistant", "Gemini-powered chatbot for instant safety guidance."),
+      ("fa-triangle-exclamation", "Disaster Reporting", "Report with images, GPS location & description."),
+      ("fa-map", "Interactive Maps", "Leaflet + OpenStreetMap showing shelters & hospitals."),
+      ("fa-cloud-sun-rain", "Live Weather", "Real-time weather monitoring and alert levels."),
+      ("fa-gauge-high", "Severity Prediction", "ML/rule-based AI predicts disaster severity instantly."),
+      ("fa-chart-pie", "Analytics Dashboard", "Live charts on disaster trends & statistics."),
+      ("fa-user-shield", "Admin Panel", "Verify reports, manage users & shelters."),
+      ("fa-lock", "Secure Auth", "Encrypted login with role-based access control.")
+    ] %}
+    {% for icon, title, desc in features %}
+    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 60 }}">
+      <div class="feature-card h-100 text-center p-4">
+        <div class="feature-icon mb-3"><i class="fa-solid {{ icon }}"></i></div>
+        <h6 class="fw-bold">{{ title }}</h6>
+        <p class="small text-muted mb-0">{{ desc }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stats-section py-5 text-white text-center">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3" data-aos="fade-up"><h2 class="fw-bold counter" data-target="24">0</h2><p>Hours Monitoring</p></div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100"><h2 class="fw-bold counter" data-target="100">0</h2><p>% AI Powered</p></div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200"><h2 class="fw-bold counter" data-target="50">0</h2><p>Shelters Mapped</p></div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300"><h2 class="fw-bold counter" data-target="100">0</h2><p>% Centralized Data</p></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="{{ url_for('static', filename='js/particles-config.js') }}"></script>
+<script src="{{ url_for('static', filename='js/counter.js') }}"></script>
+{% endblock %}

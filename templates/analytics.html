@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Analytics - ResQAI{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="fw-bold mb-4"><i class="fa-solid fa-chart-line text-danger"></i> Analytics Dashboard</h3>
+  <div class="row g-4">
+    <div class="col-lg-6"><div class="glass-card p-4"><h6 class="fw-bold mb-3">Disaster Type Distribution</h6><canvas id="typeChart"></canvas></div></div>
+    <div class="col-lg-6"><div class="glass-card p-4"><h6 class="fw-bold mb-3">Severity Levels</h6><canvas id="severityChart"></canvas></div></div>
+    <div class="col-lg-6"><div class="glass-card p-4"><h6 class="fw-bold mb-3">Report Status</h6><canvas id="statusChart"></canvas></div></div>
+    <div class="col-lg-6"><div class="glass-card p-4"><h6 class="fw-bold mb-3">Monthly Trend</h6><canvas id="monthChart"></canvas></div></div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}
